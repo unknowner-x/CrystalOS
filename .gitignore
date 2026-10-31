@@ -1,0 +1,20 @@
+# IDE files
+
+cmake-build-*
+.vscode/*
+.idea/*
+
+
+# output files
+
+*.o
+*.a
+*.elf
+*.iso
+build/*
+
+# system files
+.DS_Store
+
+# clangd cache
+.cache/*

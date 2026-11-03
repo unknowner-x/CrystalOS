@@ -9,11 +9,14 @@ RUN apt-get update && \
         build-essential \
         clang \
         lld \
+        cmake \
+        git \
         xorriso \
         qemu-system-x86 \
         grub-common \
-        cmake \
-        git \
+        grub-pc-bin \
+        grub-efi-amd64-bin \
+        mtools \
         && \
     rm -rf /var/lib/apt/lists/* #减小体积
 

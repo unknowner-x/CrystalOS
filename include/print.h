@@ -4,12 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-volatile uint16_t* vga_buffer = (uint16_t*)0xB8000;
-
-const int VGA_COLS = 80;
-const int VGA_ROWS = 25;
-
-
+extern volatile uint16_t* vga_buffer;
 
 void term_init();
 void term_putc(char c);

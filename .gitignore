@@ -1,8 +1,8 @@
 # IDE files
 
-cmake-build-*
-.vscode/*
-.idea/*
+cmake-build-*/
+.vscode/
+.idea/
 
 
 # output files
@@ -11,10 +11,15 @@ cmake-build-*
 *.a
 *.elf
 *.iso
-build/*
+build/
 
 # system files
 .DS_Store
 
 # clangd cache
-.cache/*
+.cache/
+
+# cmake files
+CMakeCache.txt
+cmake_install.cmake
+CMakeFiles/

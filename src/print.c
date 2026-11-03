@@ -2,6 +2,10 @@
 #include <stdint.h>
 #include <print.h>
 
+const int VGA_COLS = 80;
+const int VGA_ROWS = 25;
+
+volatile uint16_t* vga_buffer = (uint16_t*)0xB8000;
 
 int term_col = 0;
 int term_row = 0;

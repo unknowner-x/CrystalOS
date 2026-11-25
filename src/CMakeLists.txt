@@ -1,5 +1,8 @@
 file(GLOB_RECURSE SRC ${CMAKE_CURRENT_SOURCE_DIR}/*.c)
-file(GLOB_RECURSE X86_SRC ${PROJECT_SOURCE_DIR}/arch/x86/*.S)
+file(GLOB_RECURSE X86_SRC 
+        ${PROJECT_SOURCE_DIR}/arch/x86/*.S
+        ${PROJECT_SOURCE_DIR}/arch/x86/*.c
+)
 
 target_sources(kernel PRIVATE 
         ${SRC} 
@@ -18,13 +21,13 @@ target_link_options(kernel PRIVATE
         -fuse-ld=lld
         -nostdlib -nostartfiles -static -no-pie
         -Wl,-m,elf_i386
-        -Wl,-T,${PROJECT_SOURCE_DIR}/arch/x86/linker.ld
+        -Wl,-T,${PROJECT_SOURCE_DIR}/arch/x86/boot/linker.ld
         -Wl,-z,noexecstack
         -Wl,--nmagic
 )
 
 set_target_properties(kernel PROPERTIES
-        LINK_DEPENDS ${PROJECT_SOURCE_DIR}/arch/x86/linker.ld
+        LINK_DEPENDS ${PROJECT_SOURCE_DIR}/arch/x86/boot/linker.ld
 )
 
 set_target_properties(kernel PROPERTIES OUTPUT_NAME "kernel.elf")
@@ -42,4 +45,9 @@ add_custom_target(ISO ALL
             $<TARGET_FILE:kernel> ${ISO_DIR}/boot/kernel.elf
         COMMAND grub-mkrescue ${ISO_DIR} -o ${CMAKE_BINARY_DIR}/CrystalOS.iso
         VERBATIM
+)
+
+add_custom_target(run
+    DEPENDS ISO
+    COMMAND qemu-system-i386 -cdrom ${CMAKE_BINARY_DIR}/CrystalOS.iso
 )

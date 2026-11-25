@@ -1,5 +1,5 @@
-#ifndef CRYSTALOS_PRINT_H
-#define CRYSTALOS_PRINT_H
+#ifndef PRINT_H
+#define PRINT_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -10,4 +10,4 @@ void term_init();
 void term_putc(char c);
 void term_print(const char* str);
 
-#endif //CRYSTALOS_PRINT_H
+#endif //PRINT_H

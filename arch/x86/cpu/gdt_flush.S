@@ -1,0 +1,16 @@
+.section .text
+.global gdt_flush
+.extern gp
+
+gdt_flush:
+    mov 4(%esp), %eax
+    lgdt (%eax)
+
+    mov $0x10, %ax
+    mov %ax, %ds
+    mov %ax, %es
+    mov %ax, %fs
+
+    ljmp $0x08, $.flush
+.flush:
+    ret

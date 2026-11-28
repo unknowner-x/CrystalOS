@@ -36,3 +36,10 @@ target_link_options(kernel PRIVATE
 )
 
 add_subdirectory(src)
+
+add_custom_target(run
+        DEPENDS ISO
+        COMMAND qemu-system-i386
+        -cdrom ${CMAKE_BINARY_DIR}/CrystalOS.iso
+        -serial stdio
+)

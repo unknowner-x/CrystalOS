@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 #include "print.h"
-#include "arch/x86/gdt.h"
+#include "gdt.h"
 
 void kernel_main()
 {

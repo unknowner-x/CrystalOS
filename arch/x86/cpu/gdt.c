@@ -1,7 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "arch/x86/gdt.h"
+#include "gdt.h"
 
 struct gdt_entry gdt[GDT_ENTRIES];
 struct gdt_ptr   gp;

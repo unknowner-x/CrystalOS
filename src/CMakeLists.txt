@@ -9,22 +9,6 @@ target_sources(kernel PRIVATE
         ${X86_SRC}
 )
 
-target_compile_options(kernel PRIVATE
-        --target=i686-elf
-        -ffreestanding
-        -march=i686
-        -Wall -Wextra -O2 -g
-)
-
-target_link_options(kernel PRIVATE
-        --target=i686-elf
-        -fuse-ld=lld
-        -nostdlib -nostartfiles -static -no-pie
-        -Wl,-m,elf_i386
-        -Wl,-T,${PROJECT_SOURCE_DIR}/arch/x86/boot/linker.ld
-        -Wl,-z,noexecstack
-        -Wl,--nmagic
-)
 
 set_target_properties(kernel PROPERTIES
         LINK_DEPENDS ${PROJECT_SOURCE_DIR}/arch/x86/boot/linker.ld

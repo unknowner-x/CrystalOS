@@ -12,7 +12,6 @@ RUN apt-get update && \
         cmake \
         git \
         xorriso \
-        qemu-system-x86 \
         grub-common \
         grub-pc-bin \
         grub-efi-amd64-bin \

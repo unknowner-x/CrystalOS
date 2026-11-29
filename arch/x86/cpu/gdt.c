@@ -4,11 +4,12 @@
 #include "gdt.h"
 
 struct gdt_entry gdt[GDT_ENTRIES];
-struct gdt_ptr   gp;
+struct gdt_ptr gp;
 
-void gdt_set_gate(uint32_t num, uint32_t base, uint32_t limit, uint8_t access, uint8_t gran){
-    if (num >= GDT_ENTRIES) return;
-
+void gdt_set_gate(uint32_t num, uint32_t base, uint32_t limit, uint8_t access, uint8_t gran)
+{
+    if (num >= GDT_ENTRIES)
+        return;
     gdt[num].base_low = (base & 0xFFFF);
     gdt[num].base_middle = (base >> 16) & 0xFF;
     gdt[num].base_high = (base >> 24) & 0xFF;
@@ -20,11 +21,12 @@ void gdt_set_gate(uint32_t num, uint32_t base, uint32_t limit, uint8_t access, u
     gdt[num].access = access;
 }
 
-void gdt_init(void){
+void gdt_init(void)
+{
     gp.limit = sizeof(gdt) - 1;
-    gp.base  = (uint32_t)gdt;
+    gp.base = (uint32_t)gdt;
 
-    gdt_set_gate(0, 0, 0,       0,    0);
+    gdt_set_gate(0, 0, 0, 0, 0);
     gdt_set_gate(1, 0, 0xFFFFF, 0x9A, 0xCF);
     gdt_set_gate(2, 0, 0xFFFFF, 0x92, 0xCF);
 

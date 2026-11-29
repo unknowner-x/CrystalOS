@@ -35,7 +35,7 @@ target_link_options(kernel PRIVATE
         -Wl,--nmagic
 )
 
-add_subdirectory(src)
+add_subdirectory(kernel)
 
 add_custom_target(run
         DEPENDS ISO

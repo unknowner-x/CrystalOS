@@ -10,9 +10,11 @@
 docker build -t crystal-dev .
 docker run -it --rm -v "$PWD":/crystal -w /crystal crystal-dev
 ```
+**注意**：docker中只包含用于构建的工具，格式化代码、运行请在宿主机环境中运行。 
+
 然后就可以开始正式构建：
 ```bash
-./build.sh
+./script/build.sh
 ```
 
 ## 运行
@@ -23,4 +25,3 @@ make run
 ```bash
 qemu-system-i386 -cdrom CrystalOS.iso
 ```
-**注意**：不推荐在docker中运行qemu，会导致gtk initialization failed，需要额外的配置。
